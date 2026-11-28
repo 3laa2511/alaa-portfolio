@@ -120,5 +120,30 @@ export const projects: ProjectCaseStudy[] = [
     contribution: 'Product planning, workflow architecture and interface implementation.',
     evidence: 'The repository documents the current product scope and architecture principles. The project is still in development; future-ready channels are not presented as completed features.',
     repository: 'https://github.com/3laa2511/restaurant-pos-os'
+  },
+  {
+    slug: 'mohamed-hussein-law-firm',
+    name: 'Mohamed Hussein Law Firm',
+    category: 'Professional Services Website',
+    status: 'Completed project',
+    image: '/lawfirm.jpg',
+    alt: 'Mohamed Hussein Law Firm website preview',
+    summary: 'A professional website experience for a legal practice, presenting its identity and services through a clear digital presence.',
+    context: 'A law firm website needs to communicate credibility, make its services easy to understand and give prospective clients a clear way to get in touch.',
+    approach: [
+      'Present the firm with a focused, professional visual identity.',
+      'Organize the website around clear information and service discovery.',
+      'Make the experience accessible across desktop and mobile screens.'
+    ],
+    scope: [
+      'Professional law firm website.',
+      'Firm identity and service presentation.',
+      'Responsive web experience.',
+      'Direct access to the live website.'
+    ],
+    technology: ['Web development', 'Responsive UI', 'Website design'],
+    contribution: 'Website design and development showcase.',
+    evidence: 'The live website is available through the project link. This case study describes the published website at a high level and does not claim unverified analytics or business outcomes.',
+    liveUrl: 'https://mohamed-hussein--law-firm.web.app/'
   }
 ];
