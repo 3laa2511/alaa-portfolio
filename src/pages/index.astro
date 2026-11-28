@@ -99,7 +99,7 @@ const filters = [
         <div class="project-grid" id="project-grid">
           {projects.map((project) => (
             <article class="project-card" data-category={project.type}>
-              <a class="project-image" href="#contact" aria-label={`Discuss a project like ${project.name}`}>
+              <a class="project-image" href={`/work/${project.id}/`} aria-label={`Read the ${project.name} case study`}>
                 <img src={project.image} alt={project.alt} loading="lazy" />
                 <span class="project-number">{project.number} / 04</span>
                 <span class="image-arrow" aria-hidden="true">↗</span>
