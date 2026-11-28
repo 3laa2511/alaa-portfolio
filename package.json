@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "prebuild": "npm run security:check",
+    "prebuild": "npm run check && npm run security:check",
     "preview": "astro preview",
     "check": "astro check",
     "security:check": "npm audit --audit-level=low"
