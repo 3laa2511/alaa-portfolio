@@ -286,8 +286,8 @@ const filters = [
   .hero-meta > span::before { content:'↗'; color:#6ee7b7; margin-right:9px; }
   .hero-meta > .availability-meta::before { content:''; display:inline-block; width:7px; height:7px; margin-right:10px; border-radius:50%; background:#34d399; box-shadow:0 0 0 0 rgba(52,211,153,.55); animation:availability-pulse 1.9s ease-out infinite; vertical-align:middle; }
   @keyframes availability-pulse { 0% { box-shadow:0 0 0 0 rgba(52,211,153,.5); } 75%,100% { box-shadow:0 0 0 8px rgba(52,211,153,0); } }
-  .hero-visual { position:relative; min-width:0; padding:12px; border:1px solid rgba(255,255,255,.12); border-radius:26px; background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025)); box-shadow:0 28px 80px rgba(0,0,0,.48); transform:perspective(1200px) rotateY(-4deg) rotateX(1deg); transition:transform .65s var(--ease-out),box-shadow .65s; }
-  .hero-visual:hover { transform:perspective(1200px) rotateY(0) rotateX(0) translateY(-5px); box-shadow:0 34px 90px rgba(0,0,0,.56),0 0 48px rgba(16,185,129,.08); }
+  .hero-visual { position:relative; min-width:0; padding:12px; border:1px solid rgba(255,255,255,.12); border-radius:26px; background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.025)); box-shadow:0 28px 80px rgba(0,0,0,.48); transform:perspective(1200px) rotateY(-4deg) rotateX(1deg) translateY(calc(0px - var(--hero-parallax, 0px))); transition:transform .65s var(--ease-out),box-shadow .65s; }
+  .hero-visual:hover { transform:perspective(1200px) rotateY(0) rotateX(0) translateY(calc(-5px - var(--hero-parallax, 0px))); box-shadow:0 34px 90px rgba(0,0,0,.56),0 0 48px rgba(16,185,129,.08); }
   .visual-frame { position:relative; overflow:hidden; aspect-ratio:1.06/1; border-radius:17px; background:#0b1018; }
   .visual-frame::after { content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(135deg,rgba(5,7,12,.04),transparent 50%,rgba(5,7,12,.26)); }
   .visual-frame img { width:100%; height:100%; object-fit:cover; object-position:center; }
