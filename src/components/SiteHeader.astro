@@ -1,9 +1,11 @@
 ---
+const isHome = Astro.url.pathname === '/';
+const sectionHref = (id: string) => isHome ? `#${id}` : `/#${id}`;
 const links = [
-  { href: '#work', label: 'Selected work' },
-  { href: '#about', label: 'About' },
-  { href: '#capabilities', label: 'Capabilities' },
-  { href: '#contact', label: 'Contact' }
+  { id: 'work', label: 'Selected work' },
+  { id: 'about', label: 'About' },
+  { id: 'capabilities', label: 'Capabilities' },
+  { id: 'contact', label: 'Contact' }
 ];
 ---
 <header class="site-header">
@@ -11,8 +13,8 @@ const links = [
     <a class="brand" href="/" aria-label="Alaa Azizy home"><span class="brand-mark">A</span><span class="brand-name">ALAA <i>AZIZY</i></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
     <nav id="site-nav" aria-label="Main navigation">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
-      <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      {links.map((link) => <a href={sectionHref(link.id)}>{link.label}</a>)}
+      <a class="nav-cta" href={sectionHref('contact')}>Let’s talk <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
