@@ -52,10 +52,14 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         '.hero-copy, .hero-visual, .section-topline, .section-heading, .section-note, .filter-row, .project-card, .about-copy, .capability-card, .timeline-item, .contact-card, .case-hero > *, .case-section'
       );
 
-      revealTargets.forEach((element, index) => {
+      revealTargets.forEach((element) => {
         element.setAttribute('data-reveal', '');
-        if (element.classList.contains('project-card') || element.classList.contains('capability-card')) {
-          element.style.setProperty('--reveal-delay', `${(index % 4) * 75}ms`);
+        if (element.matches('.project-card, .capability-card, .timeline-item')) {
+          const siblings = Array.from(element.parentElement?.children ?? []);
+          const siblingIndex = siblings.indexOf(element);
+          element.style.setProperty('--reveal-delay', `${(siblingIndex % 4) * 90}ms`);
+        } else if (element.classList.contains('hero-visual')) {
+          element.style.setProperty('--reveal-delay', '140ms');
         }
       });
 
