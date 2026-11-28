@@ -1,0 +1,25 @@
+{
+  "name": "alaa-azizy-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "prebuild": "npm run check && npm run security:check",
+    "preview": "astro preview",
+    "check": "astro check",
+    "security:check": "npm audit --audit-level=low"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.23.4 <27"
+  }
+}
