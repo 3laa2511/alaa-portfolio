@@ -44,3 +44,11 @@ The older page also contained unverified or overstated skill/service claims and 
 - User approval of the final visual direction.
 
 No production deployment or merge to main was performed.
+
+## Follow-up interaction and accessibility pass
+
+- Made project filtering announce the visible result count through a polite live region for assistive technology.
+- Cancelled in-flight card animations before applying a new filter, preventing stale transitions from interfering with rapid filter changes.
+- Kept reduced-motion users on the immediate, non-animated filtering path.
+- Improved filter-button keyboard focus visibility and mobile tap target sizing.
+- Disabled pointer-spotlight decoration on coarse-pointer devices.
