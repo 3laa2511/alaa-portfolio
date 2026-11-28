@@ -39,7 +39,6 @@ export const projects: ProjectCaseStudy[] = [
     technology: ['Web application', 'Supabase-backed services', 'Retail workflow design'],
     contribution: 'Product direction, system planning and implementation across the connected retail experience.',
     evidence: 'The project is complete. This page describes its product scope; detailed performance metrics are intentionally not published.',
-    repository: 'https://github.com/3laa2511/Bo-sh-Store-'
   },
   {
     slug: 'cleansupply',
