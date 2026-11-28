@@ -82,10 +82,26 @@ const {
             const rect = card.getBoundingClientRect();
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `perspective(900px) rotateX(${-y * 2.4}deg) rotateY(${x * 2.4}deg) translateY(-3px)`;
+            card.style.setProperty('--pointer-x', `${event.clientX - rect.left}px`);
+            card.style.setProperty('--pointer-y', `${event.clientY - rect.top}px`);
+            card.style.transform = `perspective(1100px) rotateX(${-y * 1.8}deg) rotateY(${x * 1.8}deg) translateY(-4px)`;
           });
-          card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+          card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+            card.style.setProperty('--pointer-x', '50%');
+            card.style.setProperty('--pointer-y', '50%');
+          });
         });
+        const heroVisual = document.querySelector<HTMLElement>('.hero-visual');
+        if (heroVisual) {
+          heroVisual.addEventListener('pointermove', (event: PointerEvent) => {
+            const rect = heroVisual.getBoundingClientRect();
+            const x = (event.clientX - rect.left) / rect.width - .5;
+            const y = (event.clientY - rect.top) / rect.height - .5;
+            heroVisual.style.transform = `perspective(1200px) rotateY(${-4 + x * 3}deg) rotateX(${1 - y * 2}deg) translateY(-2px)`;
+          });
+          heroVisual.addEventListener('pointerleave', () => { heroVisual.style.transform = ''; });
+        }
       }
 
       document.querySelectorAll<HTMLElement>('.ripple-btn, .button').forEach((button) => {
