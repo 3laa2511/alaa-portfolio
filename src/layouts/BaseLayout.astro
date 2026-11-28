@@ -9,9 +9,10 @@ interface Props {
 const {
   title = 'Alaa Azizy — Digital Products & Business Systems',
   description = 'I build digital products and business systems that solve real operational problems.',
-  image = 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/cover.jpg'
+  image = '/cover.jpg'
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = new URL(image, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +26,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={socialImageURL} />
     <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
