@@ -11,7 +11,7 @@ const projects = [
     status: 'Completed project',
     description: 'A unified retail experience bringing the storefront and day-to-day store operations into one product.',
     contribution: 'Product concept, interface and system development.',
-    image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/boshstore.jpg',
+    image: '/boshstore.jpg',
     alt: 'Bo’sh Store project preview',
     number: '01',
     repository: '',
@@ -25,7 +25,7 @@ const projects = [
     status: 'Android MVP',
     description: 'A bilingual commerce app for cleaning and hygiene products, designed for both retail and wholesale customers.',
     contribution: 'Android app implementation with Kotlin, Jetpack Compose and Firebase.',
-    image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/cleansupply.jpg',
+    image: '/cleansupply.jpg',
     alt: 'CleanSupply mobile app preview',
     number: '02',
     repository: 'https://github.com/3laa2511/-CleanSupply-'
@@ -38,7 +38,7 @@ const projects = [
     status: 'In development',
     description: 'An Arabic-first local logistics marketplace connecting customers, merchants and delivery captains.',
     contribution: 'Product architecture, requirements and application development.',
-    image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/mashwar.jpg',
+    image: '/mashwar.jpg',
     alt: 'Mashwar logistics platform preview',
     number: '03',
     repository: 'https://github.com/3laa2511/Mashwar'
@@ -51,7 +51,7 @@ const projects = [
     status: 'In development',
     description: 'A multi-branch restaurant operations system spanning cashier workflows, kitchen, inventory and management.',
     contribution: 'Product planning, system architecture and interface implementation.',
-    image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/restaurantpos.jpg',
+    image: '/restaurantpos.jpg',
     alt: 'Restaurant POS OS project preview',
     number: '04',
     repository: 'https://github.com/3laa2511/restaurant-pos-os'
@@ -64,7 +64,7 @@ const projects = [
     status: 'Completed project',
     description: 'A digital presence for a legal practice, bringing its professional identity and services online.',
     contribution: 'Website project showcase.',
-    image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/lawfirm.jpg',
+    image: '/lawfirm.jpg',
     liveUrl: 'https://mohamed-hussein--law-firm.web.app/',
     repository: '',
     alt: 'Mohamed Hussein Law Firm website',
@@ -109,7 +109,7 @@ const filters = [
         </div>
         <div class="hero-visual" aria-label="Selected project work preview">
           <div class="visual-frame">
-            <img src="https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/cover.jpg" alt="A visual showcase of mobile and web software projects" fetchpriority="high" />
+            <img src="/cover.jpg" alt="A visual showcase of mobile and web software projects" fetchpriority="high" decoding="async" width="512" height="320" />
             <span class="visual-corner corner-top">DESIGN / ENGINEERING</span>
             <span class="visual-corner corner-bottom">FROM IDEA TO WORKING PRODUCT</span>
           </div>
@@ -147,7 +147,7 @@ const filters = [
           {projects.map((project) => (
             <article class="project-card" data-category={project.type}>
               {project.image ? <a class="project-image" href={project.id === 'mohamed-hussein-law-firm' ? project.liveUrl : `/work/${project.id}/`} target={project.id === 'mohamed-hussein-law-firm' ? '_blank' : undefined} rel={project.id === 'mohamed-hussein-law-firm' ? 'noopener noreferrer' : undefined} aria-label={project.id === 'mohamed-hussein-law-firm' ? `Visit the ${project.name} live website` : `Read the ${project.name} case study`}>
-                <img src={project.image} alt={project.alt} loading="lazy" />
+                <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="512" height="320" />
                 <span class="project-number">{project.number} / 05</span>
                 <span class="image-arrow" aria-hidden="true">↗</span>
               </a> : <div class="project-image project-image-placeholder" aria-label={project.alt}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">PROJECT PREVIEW</span><span class="image-arrow" aria-hidden="true">↗</span></div>}
