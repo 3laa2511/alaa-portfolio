@@ -38,7 +38,8 @@ const nextProject = projects[(index + 1) % projects.length];
           <div class="aside-group"><span>Category</span><strong>{project.category}</strong></div>
           <div class="aside-group"><span>Status</span><strong>{project.status}</strong></div>
           <div class="aside-group"><span>My focus</span><strong>{project.contribution}</strong></div>
-          {project.repository && <a class="button repo-button" href={project.repository} target="_blank" rel="noreferrer">View repository <span>↗</span></a>}
+          {project.liveUrl && <a class="button button-primary repo-button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project <span>↗</span></a>}
+          {project.repository && <a class="button repo-button" href={project.repository} target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a>}
         </aside>
         <div class="case-content">
           <section class="content-block"><p class="eyebrow">01 / The context</p><h2>The problem space.</h2><p>{project.context}</p></section>
