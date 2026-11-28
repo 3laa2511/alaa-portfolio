@@ -120,8 +120,8 @@ export const projects: ProjectCaseStudy[] = [
     contribution: 'Product planning, workflow architecture and interface implementation.',
     evidence: 'The repository documents the current product scope and architecture principles. The project is still in development; future-ready channels are not presented as completed features.',
     repository: 'https://github.com/3laa2511/restaurant-pos-os'
-  }
-  ,{
+  },
+  {
     slug: 'mohamed-hussein-law-firm',
     name: 'Mohamed Hussein Law Firm',
     category: 'Professional Services Website',
