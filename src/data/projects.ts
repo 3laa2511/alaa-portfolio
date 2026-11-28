@@ -3,7 +3,6 @@ export interface ProjectCaseStudy {
   name: string;
   category: string;
   status: string;
-  year: string;
   image: string;
   alt: string;
   summary: string;
@@ -22,7 +21,6 @@ export const projects: ProjectCaseStudy[] = [
     name: 'Bo’sh Store',
     category: 'Retail commerce & operations',
     status: 'Completed',
-    year: '2025–2026',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/boshstore.jpg',
     alt: 'Bo’sh Store project interface preview',
     summary: 'A connected retail experience bringing customer shopping and essential store operations into one product.',
@@ -48,7 +46,6 @@ export const projects: ProjectCaseStudy[] = [
     name: 'CleanSupply',
     category: 'Android commerce application',
     status: 'Android MVP',
-    year: '2025–2026',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/cleansupply.jpg',
     alt: 'CleanSupply Android app preview',
     summary: 'An Arabic-first, bilingual shopping app for cleaning and hygiene products, designed for retail and wholesale customers.',
@@ -75,7 +72,6 @@ export const projects: ProjectCaseStudy[] = [
     name: 'Mashwar',
     category: 'Local logistics marketplace',
     status: 'In development',
-    year: '2025–2026',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/mashwar.jpg',
     alt: 'Mashwar logistics marketplace preview',
     summary: 'An Arabic-first local logistics marketplace connecting customers, merchants and delivery captains, starting in El-Bagour.',
@@ -102,7 +98,6 @@ export const projects: ProjectCaseStudy[] = [
     name: 'Restaurant POS OS',
     category: 'Multi-branch business operations',
     status: 'In development',
-    year: '2025–2026',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/restaurantpos.jpg',
     alt: 'Restaurant POS OS interface preview',
     summary: 'A desktop-first operations platform for restaurant branches, central teams and the workflows connecting them.',
