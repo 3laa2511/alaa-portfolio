@@ -175,3 +175,15 @@ body::after {
  body::after,.hero-copy h1 span,.visual-float { animation:none!important; }
  .motion-ready [data-reveal] { filter:none; }
 }
+
+
+/* Small-screen and accessibility polish. */
+@media (max-width: 650px) {
+  html { scroll-padding-top: 88px; }
+  .filter-row { gap:7px; }
+  .filter-button { min-height:40px; padding:9px 13px; }
+}
+@media (hover: none), (pointer: coarse) {
+  .project-card:hover { box-shadow:none; }
+  .project-card::before { display:none; }
+}
