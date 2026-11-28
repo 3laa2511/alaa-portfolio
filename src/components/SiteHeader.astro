@@ -49,7 +49,6 @@ const links = [
   const nav = document.querySelector<HTMLElement>('#site-nav');
   const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const homeSections = Array.from(document.querySelectorAll<HTMLElement>('#work, #about, #capabilities, #contact'));
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let scrollTicking = false;
   const updateHeader = () => {
     siteHeader?.classList.toggle('is-scrolled', window.scrollY > 36);
