@@ -14,6 +14,7 @@ const projects = [
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/boshstore.jpg',
     alt: 'Bo’sh Store project preview',
     number: '01',
+    repository: '',
     liveUrl: 'https://bo-sh-store.vercel.app/'
   },
   {
@@ -26,7 +27,8 @@ const projects = [
     contribution: 'Android app implementation with Kotlin, Jetpack Compose and Firebase.',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/cleansupply.jpg',
     alt: 'CleanSupply mobile app preview',
-    number: '02'
+    number: '02',
+    repository: 'https://github.com/3laa2511/-CleanSupply-'
   },
   {
     id: 'mashwar',
@@ -38,7 +40,8 @@ const projects = [
     contribution: 'Product architecture, requirements and application development.',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/mashwar.jpg',
     alt: 'Mashwar logistics platform preview',
-    number: '03'
+    number: '03',
+    repository: 'https://github.com/3laa2511/Mashwar'
   },
   {
     id: 'restaurant-pos',
@@ -50,7 +53,8 @@ const projects = [
     contribution: 'Product planning, system architecture and interface implementation.',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/restaurantpos.jpg',
     alt: 'Restaurant POS OS project preview',
-    number: '04'
+    number: '04',
+    repository: 'https://github.com/3laa2511/restaurant-pos-os'
   },
   {
     id: 'mohamed-hussein-law-firm',
@@ -60,7 +64,9 @@ const projects = [
     status: 'Completed project',
     description: 'A digital presence for a legal practice, bringing its professional identity and services online.',
     contribution: 'Website project showcase.',
+    image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/lawfirm.jpg',
     liveUrl: 'https://mohamed-hussein--law-firm.web.app/',
+    repository: '',
     alt: 'Mohamed Hussein Law Firm website',
     number: '05'
   }
@@ -115,17 +121,18 @@ const filters = [
         <div class="project-grid" id="project-grid">
           {projects.map((project) => (
             <article class="project-card" data-category={project.type}>
-              {project.image ? <a class="project-image" href={`/work/${project.id}/`} aria-label={`Read the ${project.name} case study`}>
+              {project.image ? <a class="project-image" href={project.id === 'mohamed-hussein-law-firm' ? project.liveUrl : `/work/${project.id}/`} target={project.id === 'mohamed-hussein-law-firm' ? '_blank' : undefined} rel={project.id === 'mohamed-hussein-law-firm' ? 'noopener noreferrer' : undefined} aria-label={project.id === 'mohamed-hussein-law-firm' ? `Visit the ${project.name} live website` : `Read the ${project.name} case study`}>
                 <img src={project.image} alt={project.alt} loading="lazy" />
                 <span class="project-number">{project.number} / 05</span>
                 <span class="image-arrow" aria-hidden="true">↗</span>
-              </a> : project.liveUrl ? <a class="project-image project-image-placeholder" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit the ${project.name} live website`}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">LEGAL<br />DIGITAL PRESENCE</span><span class="image-arrow" aria-hidden="true">↗</span></a> : <div class="project-image project-image-placeholder" aria-label={project.alt}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">PROJECT PREVIEW</span><span class="image-arrow" aria-hidden="true">↗</span></div>}
+              </a> : <div class="project-image project-image-placeholder" aria-label={project.alt}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">PROJECT PREVIEW</span><span class="image-arrow" aria-hidden="true">↗</span></div>}
               <div class="project-info">
                 <div class="project-kicker"><span>{project.category}</span><span class="project-status">{project.status}</span></div>
                 <h3>{project.liveUrl ? <a class="project-title-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.name} <span aria-hidden="true">↗</span></a> : project.name}</h3>
                 <p>{project.description}</p>
                 <p class="contribution"><strong>Focus:</strong> {project.contribution}</p>
                 {project.liveUrl && <a class="project-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>}
+                {project.repository && <a class="project-live-link" href={project.repository} target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>}
               </div>
             </article>
           ))}
