@@ -264,6 +264,7 @@ const filters = [
   .skills-strip { position:relative; overflow:hidden; padding:22px 0; border-top:1px solid var(--color-line); border-bottom:1px solid var(--color-line); background:linear-gradient(90deg,rgba(16,185,129,.035),rgba(255,255,255,.012),rgba(6,182,212,.035)); }
   .skills-track { overflow:hidden; width:100%; mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent); }
   .skills-track-inner { display:flex; width:max-content; animation:skills-marquee 38s linear infinite; will-change:transform; }
+  .skills-track:hover .skills-track-inner { animation-play-state:paused; }
   .skills-track-group { display:flex; flex:0 0 auto; align-items:center; gap:12px; padding-right:12px; }
   .skill-pill { display:inline-flex; align-items:center; min-height:40px; padding:8px 17px; border:1px solid rgba(255,255,255,.1); border-radius:999px; background:rgba(15,20,34,.7); color:#cbd5e1; font-size:11px; font-weight:600; letter-spacing:.015em; white-space:nowrap; transition:color .25s,border-color .25s,background .25s,transform .25s; }
   .skill-pill::before { content:''; width:5px; height:5px; margin-right:9px; border-radius:50%; background:#6ee7b7; box-shadow:0 0 9px rgba(110,231,183,.55); }
