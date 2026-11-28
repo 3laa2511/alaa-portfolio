@@ -31,7 +31,6 @@ const nextProject = projects[(index + 1) % projects.length];
         <div class="case-cover"><img src={project.image} alt={project.alt} fetchpriority="high" /></div>
       </div>
     </section>
-
     <section class="section case-body">
       <div class="container case-layout">
         <aside class="case-aside">
@@ -42,36 +41,14 @@ const nextProject = projects[(index + 1) % projects.length];
           {project.repository && <a class="button repo-button" href={project.repository} target="_blank" rel="noreferrer">View repository <span>↗</span></a>}
         </aside>
         <div class="case-content">
-          <section class="content-block">
-            <p class="eyebrow">01 / The context</p>
-            <h2>The problem space.</h2>
-            <p>{project.context}</p>
-          </section>
-          <section class="content-block">
-            <p class="eyebrow">02 / The approach</p>
-            <h2>How I approached it.</h2>
-            <ul>{project.approach.map((item) => <li>{item}</li>)}</ul>
-          </section>
-          <section class="content-block">
-            <p class="eyebrow">03 / Product scope</p>
-            <h2>What the product covers.</h2>
-            <ul>{project.scope.map((item) => <li>{item}</li>)}</ul>
-          </section>
-          <section class="content-block">
-            <p class="eyebrow">04 / Technology</p>
-            <h2>Tools & foundations.</h2>
-            <div class="tech-list">{project.technology.map((item) => <span>{item}</span>)}</div>
-          </section>
-          <section class="content-block contribution-block">
-            <p class="eyebrow">05 / My contribution</p>
-            <h2>Where I contributed.</h2>
-            <p>{project.contribution}</p>
-            <p class="evidence-note">{project.evidence}</p>
-          </section>
+          <section class="content-block"><p class="eyebrow">01 / The context</p><h2>The problem space.</h2><p>{project.context}</p></section>
+          <section class="content-block"><p class="eyebrow">02 / The approach</p><h2>How I approached it.</h2><ul>{project.approach.map((item) => <li>{item}</li>)}</ul></section>
+          <section class="content-block"><p class="eyebrow">03 / Product scope</p><h2>What the product covers.</h2><ul>{project.scope.map((item) => <li>{item}</li>)}</ul></section>
+          <section class="content-block"><p class="eyebrow">04 / Technology</p><h2>Tools & foundations.</h2><div class="tech-list">{project.technology.map((item) => <span>{item}</span>)}</div></section>
+          <section class="content-block contribution-block"><p class="eyebrow">05 / My contribution</p><h2>Where I contributed.</h2><p>{project.contribution}</p><p class="evidence-note">{project.evidence}</p></section>
         </div>
       </div>
     </section>
-
     <section class="next-project">
       <div class="container next-inner">
         <div><p class="eyebrow">Keep exploring</p><h2>Next project: <span>{nextProject.name}</span></h2></div>
@@ -81,44 +58,31 @@ const nextProject = projects[(index + 1) % projects.length];
   </main>
   <footer class="site-footer"><div class="container"><span>© {new Date().getFullYear()} Alaa Azizy</span><span>BUILT WITH INTENTION.</span><a href="/#work">ALL PROJECTS ↑</a></div></footer>
 </BaseLayout>
-
 <style>
-  .case-hero { padding:54px 0 0; }
-  .back-link { display:inline-block; margin-bottom:55px; color:var(--color-muted); font-size:12px; transition:color .2s; }
-  .back-link:hover { color:var(--color-lime); }
+  .case-hero { padding:132px 0 0; }
+  .back-link { display:inline-block; margin-bottom:55px; color:var(--color-muted); font-size:12px; transition:color .2s; }.back-link:hover { color:var(--color-lime); }
   .case-heading { display:flex; justify-content:space-between; align-items:end; gap:30px; }
-  .case-heading h1 { margin:14px 0 0; font:600 clamp(48px,8vw,94px)/.98 var(--font-display); letter-spacing:-.075em; }
-  .case-heading h1 span { color:var(--color-lime); }
+  .case-heading h1 { margin:14px 0 0; font:600 clamp(48px,8vw,94px)/.98 var(--font-display); letter-spacing:-.075em; }.case-heading h1 span { color:var(--color-lime); }
   .status-block { display:flex; flex-direction:column; gap:8px; padding:0 0 8px 20px; border-left:1px solid var(--color-line); }
-  .status-block span,.aside-group span { color:#7f8490; font:10px var(--font-mono); letter-spacing:.1em; }
-  .status-block strong { color:var(--color-lime); font-size:13px; }
+  .status-block span,.aside-group span { color:#7f8490; font:10px var(--font-mono); letter-spacing:.1em; }.status-block strong { color:var(--color-lime); font-size:13px; }
   .case-summary { max-width:740px; margin:25px 0 44px; color:var(--color-muted); font-size:17px; line-height:1.8; }
-  .case-cover { overflow:hidden; border:1px solid var(--color-line); border-radius:24px; background:var(--color-surface); }
-  .case-cover img { width:100%; max-height:620px; object-fit:cover; }
+  .case-cover { overflow:hidden; border:1px solid var(--color-line); border-radius:24px; background:var(--color-surface); }.case-cover img { width:100%; max-height:620px; object-fit:cover; }
   .case-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:90px; align-items:start; }
-  .case-aside { position:sticky; top:35px; padding:24px; border:1px solid var(--color-line); border-radius:18px; background:var(--color-surface); }
-  .aside-group { display:flex; flex-direction:column; gap:7px; padding:18px 0; border-bottom:1px solid var(--color-line); }
-  .aside-group strong { font-size:12px; line-height:1.6; font-weight:600; }
-  .repo-button { width:100%; margin-top:20px; font-size:11px; }
-  .case-content { max-width:760px; }
-  .content-block { padding:0 0 48px; margin:0 0 48px; border-bottom:1px solid var(--color-line); }
-  .content-block:last-child { margin-bottom:0; border:0; }
+  .case-aside { position:sticky; top:100px; padding:24px; border:1px solid var(--color-line); border-radius:18px; background:var(--color-surface); }
+  .aside-group { display:flex; flex-direction:column; gap:7px; padding:18px 0; border-bottom:1px solid var(--color-line); }.aside-group strong { font-size:12px; line-height:1.6; font-weight:600; }
+  .repo-button { width:100%; margin-top:20px; font-size:11px; }.case-content { max-width:760px; }
+  .content-block { padding:0 0 48px; margin:0 0 48px; border-bottom:1px solid var(--color-line); }.content-block:last-child { margin-bottom:0; border:0; }
   .content-block h2 { margin:15px 0 18px; font:600 clamp(28px,4vw,42px)/1.05 var(--font-display); letter-spacing:-.05em; }
-  .content-block p,.content-block li { color:var(--color-muted); font-size:14px; line-height:1.9; }
-  .content-block ul { display:grid; gap:12px; padding-left:20px; }
-  .content-block li::marker { color:var(--color-cyan); }
-  .tech-list { display:flex; flex-wrap:wrap; gap:9px; }
-  .tech-list span { padding:9px 13px; border:1px solid var(--color-line); border-radius:99px; color:var(--color-text); font-size:11px; }
+  .content-block p,.content-block li { color:var(--color-muted); font-size:14px; line-height:1.9; }.content-block ul { display:grid; gap:12px; padding-left:20px; }.content-block li::marker { color:var(--color-cyan); }
+  .tech-list { display:flex; flex-wrap:wrap; gap:9px; }.tech-list span { padding:9px 13px; border:1px solid var(--color-line); border-radius:99px; color:var(--color-text); font-size:11px; }
   .evidence-note { margin-top:18px; padding:16px 18px; border-left:2px solid var(--color-cyan); background:rgba(97,231,245,.05); font-size:12px !important; }
   .next-project { padding:65px 0; border-top:1px solid var(--color-line); background:var(--color-surface); }
-  .next-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }
-  .next-inner h2 { margin:12px 0 0; font:600 clamp(28px,4vw,46px) var(--font-display); letter-spacing:-.05em; }
-  .next-inner h2 span { color:var(--color-lime); }
+  .next-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }.next-inner h2 { margin:12px 0 0; font:600 clamp(28px,4vw,46px) var(--font-display); letter-spacing:-.05em; }.next-inner h2 span { color:var(--color-lime); }
   @media(max-width:850px) { .case-layout { grid-template-columns:1fr; gap:40px; }.case-aside { position:static; }.case-content { max-width:none; } }
   @media(max-width:600px) {
-    .case-hero { padding-top:30px; }.back-link { margin-bottom:38px; }
+    .case-hero { padding-top:104px; }.back-link { margin-bottom:38px; }
     .case-heading { align-items:flex-start; flex-direction:column; gap:22px; }.status-block { padding:0 0 0 14px; }
-    .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }
-    .case-cover img { min-height:210px; object-fit:cover; }.next-inner { align-items:flex-start; flex-direction:column; }
+    .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }.case-cover img { min-height:210px; object-fit:cover; }
+    .next-inner { align-items:flex-start; flex-direction:column; }
   }
 </style>
