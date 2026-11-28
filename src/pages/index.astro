@@ -315,7 +315,21 @@ const filters = [
     .project-grid,.capability-grid { grid-template-columns:1fr; }.project-grid { gap:25px; }
     .capability-card,.capability-card:nth-child(odd) { border-right:0; border-bottom:1px solid var(--color-line); }
     .capability-card:nth-last-child(2) { border-bottom:1px solid var(--color-line); }.capability-card:last-child { border-bottom:0; }
-    .timeline-item { grid-template-columns:1fr; gap:10px; }.contact-card { grid-template-columns:1fr; }.contact-symbol { font-size:44px; }
-    .site-footer .container { flex-direction:column; }
+    .about-copy { padding-top:4px; font-size:14px; line-height:1.85; }
+    .capability-card { min-height:0; gap:16px; padding:22px 20px 48px; }
+    .capability-card h3 { font-size:18px; }
+    .capability-card p { font-size:13px; line-height:1.75; }
+    .cap-mark { right:18px; bottom:14px; width:23px; height:23px; }
+    .timeline-item { grid-template-columns:1fr; gap:10px; padding:22px 0; }
+    .timeline-item h3 { font-size:20px; }
+    .timeline-item small { display:block; font-size:12px; line-height:1.75; }
+    .contact-card { grid-template-columns:1fr; gap:26px; padding:30px 22px; border-radius:22px; }
+    .contact-card h2 { margin:18px 0 14px; font-size:clamp(38px,10vw,54px); line-height:1.04; }
+    .contact-card .muted { font-size:13px; line-height:1.8; }
+    .contact-side { gap:14px; }
+    .contact-symbol { font-size:42px; }
+    .contact-note { max-width:28ch; font-size:12px; }
+    .github-link { min-height:46px; }
+    .site-footer .container { flex-direction:column; gap:13px; }
   }
 </style>
