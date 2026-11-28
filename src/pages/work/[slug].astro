@@ -14,7 +14,7 @@ const { project } = Astro.props;
 const index = projects.findIndex((item) => item.slug === project.slug);
 const nextProject = projects[(index + 1) % projects.length];
 ---
-<BaseLayout title={`${project.name} — Alaa Azizy`} description={project.summary}>
+<BaseLayout title={`${project.name} — Alaa Azizy`} description={project.summary} image={project.image}>
   <SiteHeader />
   <main id="main-content">
     <section class="case-hero">
