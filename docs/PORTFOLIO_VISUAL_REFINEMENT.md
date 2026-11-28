@@ -52,3 +52,10 @@ No production deployment or merge to main was performed.
 - Kept reduced-motion users on the immediate, non-animated filtering path.
 - Improved filter-button keyboard focus visibility and mobile tap target sizing.
 - Disabled pointer-spotlight decoration on coarse-pointer devices.
+
+
+## Contact section completion
+
+- Replaced the generic “links coming soon” placeholder with the user's verified public GitHub profile.
+- Kept the copy explicit: the link opens public repositories and does not imply an email address or unverified social account is available.
+- Added a keyboard-visible link treatment consistent with the existing CTA language.
