@@ -35,7 +35,7 @@ const {
     <script>
       const root = document.documentElement;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const revealTargets = document.querySelectorAll(
+      const revealTargets = document.querySelectorAll<HTMLElement>(
         '.hero-copy, .hero-visual, .section-topline, .section-heading, .section-note, .filter-row, .project-card, .about-copy, .capability-card, .timeline-item, .contact-card, .case-hero > *, .case-section'
       );
 
@@ -76,8 +76,8 @@ const {
       updateProgress();
 
       if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        document.querySelectorAll('.project-card').forEach((card) => {
-          card.addEventListener('pointermove', (event) => {
+        document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
+          card.addEventListener('pointermove', (event: PointerEvent) => {
             const rect = card.getBoundingClientRect();
             const x = (event.clientX - rect.left) / rect.width - 0.5;
             const y = (event.clientY - rect.top) / rect.height - 0.5;
@@ -87,8 +87,8 @@ const {
         });
       }
 
-      document.querySelectorAll('.ripple-btn, .button').forEach((button) => {
-        button.addEventListener('click', (event) => {
+      document.querySelectorAll<HTMLElement>('.ripple-btn, .button').forEach((button) => {
+        button.addEventListener('click', (event: MouseEvent) => {
           if (!(event instanceof MouseEvent) || event.detail === 0) return;
           const rect = button.getBoundingClientRect();
           const diameter = Math.max(rect.width, rect.height) * 1.25;
