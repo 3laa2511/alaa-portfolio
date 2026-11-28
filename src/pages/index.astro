@@ -13,7 +13,8 @@ const projects = [
     contribution: 'Product concept, interface and system development.',
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/boshstore.jpg',
     alt: 'Bo’sh Store project preview',
-    number: '01'
+    number: '01',
+    liveUrl: 'https://bo-sh-store.vercel.app/'
   },
   {
     id: 'cleansupply',
@@ -50,6 +51,18 @@ const projects = [
     image: 'https://raw.githubusercontent.com/3laa2511/alaa-portfolio/main/restaurantpos.jpg',
     alt: 'Restaurant POS OS project preview',
     number: '04'
+  },
+  {
+    id: 'mohamed-hussein-law-firm',
+    name: 'Mohamed Hussein Law Firm',
+    category: 'Professional Services Website',
+    type: 'website',
+    status: 'Completed project',
+    description: 'A digital presence for a legal practice, bringing its professional identity and services online.',
+    contribution: 'Website project showcase.',
+    liveUrl: 'https://mohamed-hussein--law-firm.web.app/',
+    alt: 'Mohamed Hussein Law Firm website',
+    number: '05'
   }
 ];
 
@@ -58,7 +71,8 @@ const filters = [
   { label: 'Mobile', value: 'mobile' },
   { label: 'Platforms', value: 'platform' },
   { label: 'Business systems', value: 'systems' },
-  { label: 'Commerce', value: 'commerce' }
+  { label: 'Commerce', value: 'commerce' },
+  { label: 'Websites', value: 'website' }
 ];
 ---
 <BaseLayout>
@@ -97,25 +111,26 @@ const filters = [
         <div class="filter-row" role="group" aria-label="Filter projects">
           {filters.map((filter) => <button class="filter-button" type="button" data-filter={filter.value} aria-pressed={filter.value === 'all'}>{filter.label}</button>)}
         </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all 4 projects.</p>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all 5 projects.</p>
         <div class="project-grid" id="project-grid">
           {projects.map((project) => (
             <article class="project-card" data-category={project.type}>
-              <a class="project-image" href={`/work/${project.id}/`} aria-label={`Read the ${project.name} case study`}>
+              {project.image ? <a class="project-image" href={`/work/${project.id}/`} aria-label={`Read the ${project.name} case study`}>
                 <img src={project.image} alt={project.alt} loading="lazy" />
-                <span class="project-number">{project.number} / 04</span>
+                <span class="project-number">{project.number} / 05</span>
                 <span class="image-arrow" aria-hidden="true">↗</span>
-              </a>
+              </a> : <div class="project-image project-image-placeholder" aria-label={project.alt}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">LEGAL<br />DIGITAL PRESENCE</span><span class="image-arrow" aria-hidden="true">↗</span></div>}
               <div class="project-info">
                 <div class="project-kicker"><span>{project.category}</span><span class="project-status">{project.status}</span></div>
                 <h3>{project.name}</h3>
                 <p>{project.description}</p>
                 <p class="contribution"><strong>Focus:</strong> {project.contribution}</p>
+                {project.liveUrl && <a class="project-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>}
               </div>
             </article>
           ))}
         </div>
-        <p class="project-footnote">Every featured project links to a dedicated case study with its scope, implementation focus and current status.</p>
+        <p class="project-footnote">Explore completed projects through their live websites, or open a case study for the projects with a detailed breakdown.</p>
       </div>
     </section>
 
@@ -252,6 +267,8 @@ const filters = [
   .project-card[hidden] { display:none; }
   .project-image { position:relative; display:block; overflow:hidden; aspect-ratio:16/10; border-bottom:1px solid var(--color-line); background:#0d111a; }
   .project-image img { width:100%; height:100%; object-fit:cover; }
+  .project-image-placeholder { display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 70% 25%,rgba(16,185,129,.18),transparent 42%),linear-gradient(135deg,#111a29,#080c14); }
+  .placeholder-label { color:#d1fae5; font:600 clamp(22px,3vw,34px)/1.35 var(--font-display); letter-spacing:.12em; text-align:center; }
   .project-number { position:absolute; top:15px; left:16px; padding:7px 10px; border:1px solid rgba(255,255,255,.2); border-radius:99px; background:rgba(8,12,20,.78); color:#fff; font:10px var(--font-mono); backdrop-filter:blur(8px); }
   .image-arrow { position:absolute; right:15px; bottom:15px; display:grid; width:42px; height:42px; place-items:center; border-radius:50%; background:linear-gradient(145deg,#6ee7b7,#10b981); color:#04130e; font-size:20px; box-shadow:0 8px 20px rgba(16,185,129,.2); transition:transform .3s var(--ease-out); }
   .project-image:hover .image-arrow { transform:rotate(45deg) scale(1.06); }
@@ -262,6 +279,8 @@ const filters = [
   .project-info p { max-width:550px; margin:0; color:#cbd5e1; font-size:13px; line-height:1.8; }
   .project-info .contribution { margin-top:10px; color:#aab6c7; font-size:11px; }
   .contribution strong { color:#c5cbd5; }
+  .project-live-link { display:inline-flex; align-items:center; gap:9px; margin-top:16px; color:#6ee7b7; font-size:12px; font-weight:700; transition:gap .2s; }
+  .project-live-link:hover { gap:14px; }
   .project-footnote,.skills-note { margin-top:30px; color:#7e8796; font-size:11px; line-height:1.7; }
   .about-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:80px; align-items:start; }
   .about-copy { max-width:540px; padding-top:18px; color:var(--color-muted); font-size:14px; line-height:1.95; }
