@@ -13,6 +13,17 @@ export function getStaticPaths() {
 const { project } = Astro.props;
 const index = projects.findIndex((item) => item.slug === project.slug);
 const nextProject = projects[(index + 1) % projects.length];
+const isCompleted = project.status.toLowerCase().includes('completed');
+const deliveryLabel = isCompleted
+  ? 'Completed project'
+  : project.status === 'Android MVP'
+    ? 'MVP stage'
+    : 'In development';
+const deliveryDescription = isCompleted
+  ? 'This project is presented as completed. Use the live project link to explore the published experience.'
+  : project.status === 'Android MVP'
+    ? 'The Android MVP has been implemented and its build/test workflow has been worked on. It is not represented here as a public production launch.'
+    : 'This is an active work in progress. The sections below describe the intended product scope and current architecture direction, not a claim that every listed module is shipped.';
 ---
 <BaseLayout title={`${project.name} — Alaa Azizy`} description={project.summary} image={project.image}>
   <SiteHeader />
@@ -28,7 +39,7 @@ const nextProject = projects[(index + 1) % projects.length];
           <div class="status-block"><span>PROJECT STATUS</span><strong>{project.status}</strong></div>
         </div>
         <p class="case-summary">{project.summary}</p>
-        <div class="case-cover"><img src={project.image} alt={project.alt} fetchpriority="high" /></div>
+        <div class="case-cover"><img src={project.image} alt={project.alt} fetchpriority="high" decoding="async" /></div>
       </div>
     </section>
     <section class="section case-body">
@@ -36,7 +47,7 @@ const nextProject = projects[(index + 1) % projects.length];
         <aside class="case-aside">
           <p class="eyebrow">At a glance</p>
           <div class="aside-group"><span>Category</span><strong>{project.category}</strong></div>
-          <div class="aside-group"><span>Status</span><strong>{project.status}</strong></div>
+          <div class="aside-group"><span>Delivery stage</span><strong>{deliveryLabel}</strong></div>
           <div class="aside-group"><span>My focus</span><strong>{project.contribution}</strong></div>
           {project.liveUrl && <a class="button button-primary repo-button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project <span>↗</span></a>}
           {project.repository && <a class="button repo-button" href={project.repository} target="_blank" rel="noopener noreferrer">View repository <span>↗</span></a>}
@@ -46,8 +57,24 @@ const nextProject = projects[(index + 1) % projects.length];
           <section class="content-block"><p class="eyebrow">02 / The approach</p><h2>How I approached it.</h2><ul>{project.approach.map((item) => <li>{item}</li>)}</ul></section>
           <section class="content-block"><p class="eyebrow">03 / Product scope</p><h2>What the product covers.</h2><ul>{project.scope.map((item) => <li>{item}</li>)}</ul></section>
           <section class="content-block"><p class="eyebrow">04 / Technology</p><h2>Tools & foundations.</h2><div class="tech-list">{project.technology.map((item) => <span>{item}</span>)}</div></section>
-          <section class="content-block contribution-block"><p class="eyebrow">05 / My contribution</p><h2>Where I contributed.</h2><p>{project.contribution}</p><p class="evidence-note">{project.evidence}</p></section>
+          <section class="content-block"><p class="eyebrow">05 / My contribution</p><h2>Where I contributed.</h2><p>{project.contribution}</p><p class="evidence-note">{project.evidence}</p></section>
+          <section class="content-block delivery-block">
+            <p class="eyebrow">06 / Delivery & transparency</p>
+            <h2>What’s shipped, and what’s next.</h2>
+            <div class="delivery-panel">
+              <span class="delivery-indicator" aria-hidden="true"></span>
+              <div><strong>{deliveryLabel}</strong><p>{deliveryDescription}</p></div>
+            </div>
+            {project.liveUrl && <a class="inline-action" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Explore the live experience <span>↗</span></a>}
+            {project.repository && <a class="inline-action" href={project.repository} target="_blank" rel="noopener noreferrer">Review the project repository <span>↗</span></a>}
+          </section>
         </div>
+      </div>
+    </section>
+    <section class="project-contact">
+      <div class="container project-contact-inner">
+        <div><p class="eyebrow">Have a similar challenge?</p><h2>Let’s talk about <span>your project.</span></h2><p>From a focused website to a larger operational product, let’s define the real need and the right next step.</p></div>
+        <a class="button button-primary" href="https://wa.me/201113846829?text=Hello%20Alaa%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Start a conversation <span>↗</span></a>
       </div>
     </section>
     <section class="next-project">
@@ -77,6 +104,12 @@ const nextProject = projects[(index + 1) % projects.length];
   .content-block p,.content-block li { color:var(--color-muted); font-size:14px; line-height:1.9; }.content-block ul { display:grid; gap:12px; padding-left:20px; }.content-block li::marker { color:var(--color-cyan); }
   .tech-list { display:flex; flex-wrap:wrap; gap:9px; }.tech-list span { padding:9px 13px; border:1px solid var(--color-line); border-radius:99px; color:var(--color-text); font-size:11px; }
   .evidence-note { margin-top:18px; padding:16px 18px; border-left:2px solid var(--color-cyan); background:rgba(97,231,245,.05); font-size:12px !important; }
+  .delivery-panel { display:flex; gap:14px; align-items:flex-start; padding:20px; border:1px solid var(--color-line); border-radius:16px; background:rgba(255,255,255,.025); }
+  .delivery-indicator { flex:0 0 auto; width:9px; height:9px; margin-top:6px; border-radius:50%; background:var(--color-lime); box-shadow:0 0 14px rgba(110,231,183,.38); }
+  .delivery-panel strong { color:var(--color-text); font-size:13px; }.delivery-panel p { margin:7px 0 0; font-size:13px; }
+  .inline-action { display:inline-flex; gap:9px; margin:18px 18px 0 0; color:var(--color-lime); font-size:12px; font-weight:700; }.inline-action span { transition:transform .2s; }.inline-action:hover span { transform:translate(3px,-3px); }
+  .project-contact { padding:70px 0; border-top:1px solid var(--color-line); border-bottom:1px solid var(--color-line); background:radial-gradient(ellipse at 82% 20%,rgba(16,185,129,.09),transparent 45%),var(--color-surface); }
+  .project-contact-inner { display:flex; align-items:center; justify-content:space-between; gap:36px; }.project-contact h2 { margin:12px 0; font:700 clamp(30px,5vw,54px)/1.04 var(--font-display); letter-spacing:-.055em; }.project-contact h2 span { color:var(--color-lime); }.project-contact p:not(.eyebrow) { max-width:590px; margin:0; color:var(--color-muted); font-size:13px; line-height:1.8; }
   .next-project { padding:65px 0; border-top:1px solid var(--color-line); background:var(--color-surface); }
   .next-inner { display:flex; align-items:center; justify-content:space-between; gap:30px; }.next-inner h2 { margin:12px 0 0; font:700 clamp(28px,4vw,46px) var(--font-display); letter-spacing:-.05em; }.next-inner h2 span { color:var(--color-lime); }
   @media(max-width:850px) { .case-layout { grid-template-columns:1fr; gap:40px; }.case-aside { position:static; }.case-content { max-width:none; } }
@@ -84,6 +117,7 @@ const nextProject = projects[(index + 1) % projects.length];
     .case-hero { padding-top:104px; }.back-link { margin-bottom:38px; }
     .case-heading { align-items:flex-start; flex-direction:column; gap:22px; }.status-block { padding:0 0 0 14px; }
     .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }.case-cover img { min-height:210px; object-fit:cover; }
+    .project-contact { padding:52px 0; }.project-contact-inner { align-items:flex-start; flex-direction:column; gap:22px; }
     .next-inner { align-items:flex-start; flex-direction:column; }
   }
 </style>
