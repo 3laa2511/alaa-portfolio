@@ -50,12 +50,12 @@ const socialImageURL = new URL(image, Astro.site);
       const root = document.documentElement;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const revealTargets = document.querySelectorAll<HTMLElement>(
-        '.hero-copy, .hero-visual, .section-topline, .section-heading, .section-note, .filter-row, .project-card, .about-copy, .capability-card, .timeline-item, .contact-card, .case-hero > *, .case-section'
+        '.hero-copy, .hero-visual, .section-topline, .section-heading, .section-note, .filter-row, .project-card, .about-copy, .capability-card, .service-card, .timeline-item, .contact-card, .case-hero > *, .case-section'
       );
 
       revealTargets.forEach((element) => {
         element.setAttribute('data-reveal', '');
-        if (element.matches('.project-card, .capability-card, .timeline-item')) {
+        if (element.matches('.project-card, .capability-card, .service-card, .timeline-item')) {
           const siblings = Array.from(element.parentElement?.children ?? []);
           const siblingIndex = siblings.indexOf(element);
           element.style.setProperty('--reveal-delay', `${(siblingIndex % 4) * 90}ms`);
