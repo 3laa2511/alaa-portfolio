@@ -13,6 +13,20 @@ const {
 } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const socialImageURL = new URL(image, Astro.site);
+const preloadHeroImage = Astro.url.pathname === '/' ? '/cover.jpg' : null;
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Alaa Azizy',
+  url: Astro.site,
+  jobTitle: 'Software Developer & Digital Product Builder',
+  description: 'Computer Science graduate building digital products and business systems.',
+  sameAs: [
+    'https://github.com/3laa2511',
+    'https://www.fiverr.com/alaaelazizi',
+    'https://www.linkedin.com/in/alaa-el-azizi-6a3968452/'
+  ]
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -22,6 +36,8 @@ const socialImageURL = new URL(image, Astro.site);
     <meta name="theme-color" content="#05070c" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
+    <meta name="author" content="Alaa Azizy" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -36,6 +52,9 @@ const socialImageURL = new URL(image, Astro.site);
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    {preloadHeroImage && <link rel="preload" as="image" href={preloadHeroImage} fetchpriority="high" />}
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to content</a>
