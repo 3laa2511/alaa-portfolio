@@ -1,76 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { projects as caseStudies } from '../data/projects';
 
-const projects = [
-  {
-    id: 'bosh',
-    name: "Bo’sh Store",
-    category: 'Commerce & Operations',
-    type: 'commerce',
-    status: 'Completed project',
-    description: 'A unified retail experience bringing the storefront and day-to-day store operations into one product.',
-    contribution: 'Product concept, interface and system development.',
-    image: '/boshstore.jpg',
-    alt: 'Bo’sh Store project preview',
-    number: '01',
-    repository: '',
-    liveUrl: 'https://bo-sh-store.vercel.app/'
-  },
-  {
-    id: 'cleansupply',
-    name: 'CleanSupply',
-    category: 'Mobile Commerce',
-    type: 'mobile',
-    status: 'Android MVP',
-    description: 'A bilingual commerce app for cleaning and hygiene products, designed for both retail and wholesale customers.',
-    contribution: 'Android app implementation with Kotlin, Jetpack Compose and Firebase.',
-    image: '/cleansupply.jpg',
-    alt: 'CleanSupply mobile app preview',
-    number: '02',
-    repository: 'https://github.com/3laa2511/-CleanSupply-'
-  },
-  {
-    id: 'mashwar',
-    name: 'Mashwar',
-    category: 'Logistics Platform',
-    type: 'platform',
-    status: 'In development',
-    description: 'An Arabic-first local logistics marketplace connecting customers, merchants and delivery captains.',
-    contribution: 'Product architecture, requirements and application development.',
-    image: '/mashwar.jpg',
-    alt: 'Mashwar logistics platform preview',
-    number: '03',
-    repository: 'https://github.com/3laa2511/Mashwar'
-  },
-  {
-    id: 'restaurant-pos',
-    name: 'Restaurant POS OS',
-    category: 'Business Systems',
-    type: 'systems',
-    status: 'In development',
-    description: 'A multi-branch restaurant operations system spanning cashier workflows, kitchen, inventory and management.',
-    contribution: 'Product planning, system architecture and interface implementation.',
-    image: '/restaurantpos.jpg',
-    alt: 'Restaurant POS OS project preview',
-    number: '04',
-    repository: 'https://github.com/3laa2511/restaurant-pos-os'
-  },
-  {
-    id: 'mohamed-hussein-law-firm',
-    name: 'Mohamed Hussein Law Firm',
-    category: 'Professional Services Website',
-    type: 'website',
-    status: 'Completed project',
-    description: 'A digital presence for a legal practice, bringing its professional identity and services online.',
-    contribution: 'Website project showcase.',
-    image: '/lawfirm.jpg',
-    liveUrl: 'https://mohamed-hussein--law-firm.web.app/',
-    repository: '',
-    alt: 'Mohamed Hussein Law Firm website',
-    number: '05'
-  }
-];
+const projects = caseStudies.map((project, index) => ({
+  ...project,
+  id: project.slug,
+  description: project.summary,
+  number: String(index + 1).padStart(2, '0')
+}));
 
 const skillHighlights = [
   'Python',
@@ -146,15 +84,15 @@ const filters = [
         <div class="project-grid" id="project-grid">
           {projects.map((project) => (
             <article class="project-card" data-category={project.type}>
-              {project.image ? <a class="project-image" href={`/work/${project.id}/`} aria-label={`Read the ${project.name} case study`}>
+              {project.image ? <a class="project-image" href={`/work/${project.slug}/`} aria-label={`Read the ${project.name} case study`}>
                 <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="512" height="320" />
                 <span class="project-number">{project.number} / 05</span>
                 <span class="image-arrow" aria-hidden="true">↗</span>
               </a> : <div class="project-image project-image-placeholder" aria-label={project.alt}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">PROJECT PREVIEW</span><span class="image-arrow" aria-hidden="true">↗</span></div>}
               <div class="project-info">
                 <div class="project-kicker"><span>{project.category}</span><span class="project-status">{project.status}</span></div>
-                <h3><a class="project-title-link" href={`/work/${project.id}/`}>{project.name} <span aria-hidden="true">↗</span></a></h3>
-                <p>{project.description}</p>
+                <h3><a class="project-title-link" href={`/work/${project.slug}/`}>{project.name} <span aria-hidden="true">↗</span></a></h3>
+                <p>{project.summary}</p>
                 <p class="contribution"><strong>Focus:</strong> {project.contribution}</p>
                 {project.liveUrl && <a class="project-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>}
                 {project.repository && <a class="project-live-link" href={project.repository} target="_blank" rel="noopener noreferrer">View source on GitHub <span aria-hidden="true">↗</span></a>}
@@ -192,6 +130,19 @@ const filters = [
           <article class="capability-card"><span class="cap-index">04</span><div><h3>Tools & communication</h3><p>Microsoft Office · Arabic · English · French</p></div><span class="cap-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h10M4 17.5h7M17 13v7m-3.5-3.5h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></article>
         </div>
         <p class="skills-note">This is a snapshot of my current foundations and project experience, not a list of certifications.</p>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-topline"><p class="eyebrow">Services / 04</p><span class="mono">FROM A CLEAR PROBLEM TO A PRACTICAL SOLUTION</span></div>
+        <h2 class="section-heading">Ways I can help you <span class="accent">move forward.</span></h2>
+        <p class="section-note">Focused digital work for businesses and founders who need a clear online presence, a useful first product, or better day-to-day workflows.</p>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-index">01 / WEB</span><div><h3>Business websites</h3><p>Responsive websites and landing pages that explain what you offer, build trust and make it easy for customers to take the next step.</p></div><a href="https://wa.me/201113846829?text=Hello%20Alaa%2C%20I%27m%20interested%20in%20a%20business%20website." target="_blank" rel="noopener noreferrer">Discuss a website <span>↗</span></a></article>
+          <article class="service-card"><span class="service-index">02 / MOBILE</span><div><h3>Android MVPs</h3><p>Native Android app experiences with Kotlin and Jetpack Compose, shaped around a focused first release and real user needs.</p></div><a href="https://wa.me/201113846829?text=Hello%20Alaa%2C%20I%27d%20like%20to%20discuss%20an%20Android%20app." target="_blank" rel="noopener noreferrer">Discuss an app <span>↗</span></a></article>
+          <article class="service-card"><span class="service-index">03 / SYSTEMS</span><div><h3>Business tools & workflows</h3><p>Practical internal tools and connected workflows that help teams organize orders, operations and the information they rely on.</p></div><a href="https://wa.me/201113846829?text=Hello%20Alaa%2C%20I%27d%20like%20to%20improve%20a%20business%20workflow." target="_blank" rel="noopener noreferrer">Discuss a system <span>↗</span></a></article>
+        </div>
       </div>
     </section>
 
@@ -343,6 +294,14 @@ const filters = [
   .cap-mark { position:absolute; right:22px; bottom:18px; display:grid; place-items:center; width:44px; height:44px; padding:10px; border:1px solid rgba(110,231,183,.18); border-radius:14px; color:rgba(110,231,183,.78); background:rgba(16,185,129,.055); box-shadow:inset 0 1px 0 rgba(255,255,255,.04); transition:transform .45s var(--ease-silk),color .35s,border-color .35s,background .35s,box-shadow .35s; }
   .cap-mark svg { width:100%; height:100%; overflow:visible; }
   .capability-card:hover .cap-mark { transform:translateY(-4px) rotate(-5deg); color:#a7f3d0; border-color:rgba(110,231,183,.48); background:rgba(16,185,129,.12); box-shadow:0 10px 24px rgba(16,185,129,.1),inset 0 1px 0 rgba(255,255,255,.08); }
+  .service-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:34px; }
+  .service-card { display:flex; flex-direction:column; min-height:270px; padding:25px; border:1px solid var(--color-line); border-radius:20px; background:linear-gradient(155deg,rgba(255,255,255,.045),transparent 48%),rgba(15,20,34,.48); transition:transform .45s var(--ease-out),border-color .35s,background .35s; }
+  .service-card:hover { transform:translateY(-5px); border-color:rgba(110,231,183,.35); background:linear-gradient(155deg,rgba(16,185,129,.07),transparent 55%),rgba(15,20,34,.65); }
+  .service-index { color:#6ee7b7; font:10px var(--font-mono); letter-spacing:.1em; }
+  .service-card h3 { margin:35px 0 12px; font:600 22px/1.15 var(--font-display); letter-spacing:-.035em; }
+  .service-card p { margin:0; color:var(--color-muted); font-size:12px; line-height:1.85; }
+  .service-card a { display:inline-flex; align-items:center; gap:10px; align-self:flex-start; margin-top:auto; padding-top:24px; color:#6ee7b7; font-size:12px; font-weight:700; }
+  .service-card a span { transition:transform .2s; }.service-card a:hover span { transform:translate(3px,-3px); }
   .timeline { max-width:850px; border-top:1px solid var(--color-line); }
   .timeline-item { display:grid; grid-template-columns:150px 1fr; gap:25px; padding:28px 0; border-bottom:1px solid var(--color-line); }
   .timeline-date { color:#6ee7b7; font:11px var(--font-mono); letter-spacing:.08em; }
@@ -386,7 +345,7 @@ const filters = [
     .visual-corner { left:11px; font-size:7px; }.corner-top { top:11px; }.corner-bottom { bottom:11px; }
     .hero-index { bottom:17px; font-size:8px; }
     .section-topline { align-items:flex-start; flex-direction:column; gap:0; }
-    .project-grid,.capability-grid { grid-template-columns:1fr; }.project-grid { gap:25px; }
+    .project-grid,.capability-grid,.service-grid { grid-template-columns:1fr; }.project-grid { gap:25px; }
     .capability-card,.capability-card:nth-child(odd) { border-right:0; border-bottom:1px solid var(--color-line); }
     .capability-card:nth-last-child(2) { border-bottom:1px solid var(--color-line); }.capability-card:last-child { border-bottom:0; }
     .about-copy { padding-top:4px; font-size:14px; line-height:1.85; }

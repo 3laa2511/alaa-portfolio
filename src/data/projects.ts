@@ -2,6 +2,7 @@ export interface ProjectCaseStudy {
   slug: string;
   name: string;
   category: string;
+  type: 'commerce' | 'mobile' | 'platform' | 'systems' | 'website';
   status: string;
   image: string;
   alt: string;
@@ -21,6 +22,7 @@ export const projects: ProjectCaseStudy[] = [
     slug: 'bosh',
     name: 'Bo’sh Store',
     category: 'Retail commerce & operations',
+    type: 'commerce',
     status: 'Completed',
     image: '/boshstore.jpg',
     alt: 'Bo’sh Store project interface preview',
@@ -46,6 +48,7 @@ export const projects: ProjectCaseStudy[] = [
     slug: 'cleansupply',
     name: 'CleanSupply',
     category: 'Android commerce application',
+    type: 'mobile',
     status: 'Android MVP',
     image: '/cleansupply.jpg',
     alt: 'CleanSupply Android app preview',
@@ -72,6 +75,7 @@ export const projects: ProjectCaseStudy[] = [
     slug: 'mashwar',
     name: 'Mashwar',
     category: 'Local logistics marketplace',
+    type: 'platform',
     status: 'In development',
     image: '/mashwar.jpg',
     alt: 'Mashwar logistics marketplace preview',
@@ -98,6 +102,7 @@ export const projects: ProjectCaseStudy[] = [
     slug: 'restaurant-pos',
     name: 'Restaurant POS OS',
     category: 'Multi-branch business operations',
+    type: 'systems',
     status: 'In development',
     image: '/restaurantpos.jpg',
     alt: 'Restaurant POS OS interface preview',
@@ -125,6 +130,7 @@ export const projects: ProjectCaseStudy[] = [
     slug: 'mohamed-hussein-law-firm',
     name: 'Mohamed Hussein Law Firm',
     category: 'Professional Services Website',
+    type: 'website',
     status: 'Completed project',
     image: '/lawfirm.jpg',
     alt: 'Mohamed Hussein Law Firm website preview',
