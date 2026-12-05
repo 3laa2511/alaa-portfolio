@@ -152,7 +152,7 @@ export const projects: ProjectCaseStudy[] = [
     contribution: 'Website design and development showcase.',
     evidence: 'The live website is available through the project link. This case study describes the published website at a high level and does not claim unverified analytics or business outcomes.',
     liveUrl: 'https://mohamed-hussein--law-firm.web.app/'
-  }
+  },
   {
     slug: 'al-safa-market',
     name: 'Al Safa Market',
