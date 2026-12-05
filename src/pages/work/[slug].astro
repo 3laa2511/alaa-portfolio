@@ -18,12 +18,12 @@ const deliveryLabel = isCompleted
   ? 'Completed project'
   : project.status === 'Android MVP'
     ? 'MVP stage'
-    : 'In development';
+    : project.status === 'Live storefront' ? 'Live storefront' : 'In development';
 const deliveryDescription = isCompleted
   ? 'This project is presented as completed. Use the live project link to explore the published experience.'
   : project.status === 'Android MVP'
     ? 'The Android MVP has been implemented and its build/test workflow has been worked on. It is not represented here as a public production launch.'
-    : 'This is an active work in progress. The sections below describe the intended product scope and current architecture direction, not a claim that every listed module is shipped.';
+    : project.status === 'Live storefront' ? 'The customer storefront is publicly deployed on Vercel. Backend and operational workflows are described conservatively and are not represented as fully production-validated.' : 'This is an active work in progress. The sections below describe the intended product scope and current architecture direction, not a claim that every listed module is shipped.';
 ---
 <BaseLayout title={`${project.name} — Alaa Azizy`} description={project.summary} image={project.image}>
   <SiteHeader />
@@ -101,7 +101,7 @@ const deliveryDescription = isCompleted
   .status-block span,.aside-group span { color:#7f8490; font:10px var(--font-mono); letter-spacing:.1em; }.status-block strong { color:var(--color-lime); font-size:13px; }
   .case-summary { max-width:740px; margin:25px 0 44px; color:var(--color-muted); font-size:17px; line-height:1.8; }
   .case-cover { overflow:hidden; border:1px solid var(--color-line); border-radius:24px; background:var(--color-surface); }.case-cover img { width:100%; max-height:620px; object-fit:cover; }
-  .case-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:90px; align-items:start; }
+  .case-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }\n  .case-gallery-item { min-width:0; overflow:hidden; margin:0; border:1px solid var(--color-line); border-radius:16px; background:var(--color-surface); }\n  .case-gallery-item img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; }\n  .case-gallery-item figcaption { padding:11px 13px; color:var(--color-muted); font-size:11px; line-height:1.5; }\n  .case-layout { display:grid; grid-template-columns:260px minmax(0,1fr); gap:90px; align-items:start; }
   .case-aside { position:sticky; top:100px; padding:24px; border:1px solid var(--color-line); border-radius:18px; background:var(--color-surface); }
   .aside-group { display:flex; flex-direction:column; gap:7px; padding:18px 0; border-bottom:1px solid var(--color-line); }.aside-group strong { font-size:12px; line-height:1.6; font-weight:600; }
   .repo-button { width:100%; margin-top:20px; font-size:11px; }.case-content { max-width:760px; }
@@ -122,8 +122,8 @@ const deliveryDescription = isCompleted
   @media(max-width:600px) {
     .case-hero { padding-top:104px; }.back-link { margin-bottom:38px; }
     .case-heading { align-items:flex-start; flex-direction:column; gap:22px; }.status-block { padding:0 0 0 14px; }
-    .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }.case-cover img { min-height:210px; object-fit:cover; }\n    .case-gallery { grid-template-columns:1fr; gap:12px; margin-top:12px; }
-    .project-contact { padding:52px 0; }.project-contact-inner { align-items:flex-start; flex-direction:column; gap:22px; }
+    .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }.case-cover img { min-height:210px; object-fit:cover; }
+    .case-gallery { grid-template-columns:1fr; gap:12px; margin-top:12px; }\n    .project-contact { padding:52px 0; }.project-contact-inner { align-items:flex-start; flex-direction:column; gap:22px; }
     .next-inner { align-items:flex-start; flex-direction:column; }
   }
 </style>
