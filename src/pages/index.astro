@@ -80,13 +80,13 @@ const filters = [
         <div class="filter-row" role="group" aria-label="Filter projects">
           {filters.map((filter) => <button class="filter-button" type="button" data-filter={filter.value} aria-pressed={filter.value === 'all'}>{filter.label}</button>)}
         </div>
-        <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all 5 projects.</p>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite" aria-atomic="true">Showing all {projects.length} projects.</p>
         <div class="project-grid" id="project-grid">
           {projects.map((project) => (
             <article class="project-card" data-category={project.type}>
               {project.image ? <a class="project-image" href={`/work/${project.slug}/`} aria-label={`Read the ${project.name} case study`}>
                 <img src={project.image} alt={project.alt} loading="lazy" decoding="async" width="512" height="320" />
-                <span class="project-number">{project.number} / 05</span>
+                <span class="project-number">{project.number} / {String(projects.length).padStart(2, '0')}</span>
                 <span class="image-arrow" aria-hidden="true">↗</span>
               </a> : <div class="project-image project-image-placeholder" aria-label={project.alt}><span class="project-number">{project.number} / 05</span><span class="placeholder-label">PROJECT PREVIEW</span><span class="image-arrow" aria-hidden="true">↗</span></div>}
               <div class="project-info">
