@@ -40,6 +40,12 @@ const deliveryDescription = isCompleted
         </div>
         <p class="case-summary">{project.summary}</p>
         <div class="case-cover"><img src={project.image} alt={project.alt} fetchpriority="high" decoding="async" /></div>
+        {project.gallery?.length ? <div class="case-gallery" aria-label="Project screenshots">
+          {project.gallery.map((item) => <figure class="case-gallery-item">
+            <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+            <figcaption>{item.alt}</figcaption>
+          </figure>)}
+        </div> : null}
       </div>
     </section>
     <section class="section case-body">
@@ -116,7 +122,7 @@ const deliveryDescription = isCompleted
   @media(max-width:600px) {
     .case-hero { padding-top:104px; }.back-link { margin-bottom:38px; }
     .case-heading { align-items:flex-start; flex-direction:column; gap:22px; }.status-block { padding:0 0 0 14px; }
-    .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }.case-cover img { min-height:210px; object-fit:cover; }
+    .case-summary { font-size:14px; margin:20px 0 28px; }.case-cover { border-radius:16px; }.case-cover img { min-height:210px; object-fit:cover; }\n    .case-gallery { grid-template-columns:1fr; gap:12px; margin-top:12px; }
     .project-contact { padding:52px 0; }.project-contact-inner { align-items:flex-start; flex-direction:column; gap:22px; }
     .next-inner { align-items:flex-start; flex-direction:column; }
   }
