@@ -15,6 +15,7 @@ export interface ProjectCaseStudy {
   evidence: string;
   repository?: string;
   liveUrl?: string;
+  gallery?: { src: string; alt: string }[];
 }
 
 export const projects: ProjectCaseStudy[] = [
@@ -151,5 +152,39 @@ export const projects: ProjectCaseStudy[] = [
     contribution: 'Website design and development showcase.',
     evidence: 'The live website is available through the project link. This case study describes the published website at a high level and does not claim unverified analytics or business outcomes.',
     liveUrl: 'https://mohamed-hussein--law-firm.web.app/'
+  },
+  {
+    slug: 'al-safa-market',
+    name: 'Al Safa Market',
+    category: 'Bilingual grocery commerce platform',
+    type: 'commerce',
+    status: 'Live storefront',
+    image: 'https://image.thum.io/get/width/1400/crop/900/wait/5/noanimate/https://al-safa-market-92qlvun3u-alaa-azizys-projects.vercel.app/',
+    alt: 'Live screenshot of the Al Safa Market storefront',
+    summary: 'An Arabic-first online grocery storefront with bilingual shopping, promotional discovery and a streamlined cash-on-delivery ordering journey.',
+    context: 'Local grocery shopping needs to feel familiar and quick on mobile while giving the store team a practical way to manage products, orders and day-to-day activity.',
+    approach: [
+      'Make Arabic RTL the primary shopping experience while supporting English LTR.',
+      'Use a focused charcoal-and-orange visual system with clear category and promotion discovery.',
+      'Keep the cart and delivery progress visible and make cash-on-delivery checkout straightforward.',
+      'Bring store administration into the same responsive web product.'
+    ],
+    scope: [
+      'Customer storefront with circular category navigation and promotional banners.',
+      'Responsive product browsing, cart and delivery-progress experience.',
+      'Cash-on-delivery checkout with WhatsApp order confirmation.',
+      'Owner dashboard with administration, activity and operational sections.',
+      'Arabic and English language support with light, dark and system themes.',
+      'Supabase database foundation and storage integration.'
+    ],
+    technology: ['React 19', 'TypeScript', 'Vite', 'Supabase', 'PostgreSQL', 'Vercel'],
+    contribution: 'Product implementation, storefront experience, bilingual UI and backend integration foundations.',
+    evidence: 'The public storefront is deployed on Vercel and can be explored live. This case study describes the implemented interface and integration foundations without claiming that every backend workflow has completed production validation.',
+    repository: 'https://github.com/3laa2511/Al-Safa-Market',
+    liveUrl: 'https://al-safa-market-92qlvun3u-alaa-azizys-projects.vercel.app/',
+    gallery: [
+      { src: 'https://image.thum.io/get/width/1400/crop/900/wait/5/noanimate/https://al-safa-market-92qlvun3u-alaa-azizys-projects.vercel.app/', alt: 'Al Safa Market customer storefront screenshot' },
+      { src: 'https://image.thum.io/get/width/1400/crop/900/wait/5/noanimate/https://al-safa-market-92qlvun3u-alaa-azizys-projects.vercel.app/admin', alt: 'Al Safa Market administration route screenshot' }
+    ]
   }
 ];
